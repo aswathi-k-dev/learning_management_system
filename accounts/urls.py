@@ -37,10 +37,6 @@ urlpatterns = {
 
     path("student/profile/complete/",StudentProfileUpdateView.as_view()),
 
-    
-    
-
-
 
 
 }

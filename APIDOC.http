@@ -1,7 +1,8 @@
+#------- AUTHENTICATION,PROFILE,REGISTRATION --------
+
 # --- Trainer create view ----
 
-
-# trainer creation api call
+# api call for trainer creation
 ###
 POST http://127.0.0.1:8000/accounts/trainer/register/ 
 Content-Type: application/json
@@ -26,7 +27,7 @@ Content-Type: application/json
     "phone":8567902753
 }
 
-# ----- Token Generation -----
+# ----- TOKEN GENERATION -----
 
 # api call for token generation 
 ###
@@ -37,6 +38,8 @@ Content-Type: application/json
     "username":"Abhinav",
     "password":"abhinav@123"
 }
+
+# ---JWT TOKEN ----
 
 # api call for jwt access token 
 ###
@@ -57,8 +60,9 @@ Content-Type: application/json
   "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjY1NTQ3MCwiaWF0IjoxNzk2NTY5MDcwLCJqdGkiOiI3OGMzNzc0ZTIzZDU0ZTUxOGY3Njc2MTZjZTA4ZDlkMCIsInVzZXJfaWQiOiIyIn0.7KDANIwjqnX_AYys-BzOVqNli0E5ROhFg_64noAusr4"
 }
 
+#----- PROFILE COMPLETION -----
 
-# ----- api call for trainer  profile completion ------
+# api call for trainer  profile completioN
 ###
 PUT http://127.0.0.1:8000/accounts/profile/complete/ 
 Content-Type: application/json
@@ -87,7 +91,7 @@ Authorization: Bearer eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NTY5ODkwLCJpYX
 }
 
 
-#------ course crud ------- 
+#------ COURSE CRUD ------- 
 
 # api call for list courses
 ###
@@ -128,7 +132,7 @@ Accept: application/json
 Authorization: Token 7776e2f6f9a1fea165ec5a49a17c96131fafe7d8
 
 
-#---- Module Crud -------
+#------------- MODULE CRUD ----------
 
 # api call for create modules 
 ###
@@ -164,7 +168,7 @@ DELETE  http://127.0.0.1:8000/modules/retrieve/2/
 Accept: : application/json
 Authorization: Token 7776e2f6f9a1fea165ec5a49a17c96131fafe7d8
 
-#----- Lesson crud ----
+#--------------- LESSON CRUD --------------
 
 # api call for creating lessons 
 ###
@@ -247,7 +251,7 @@ Authorization: Bearer  eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoi
   "updated_at": "2026-12-06T15:39:52.014394Z"
 }
 
-#-------- review crud --------------
+#------------------ REVIEW CRUD ------------------
 
 # api call for list reviews 
 ###
