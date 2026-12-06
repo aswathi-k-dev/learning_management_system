@@ -1,14 +1,16 @@
-from django.shortcuts import render
+from django.shortcuts import render,get_object_or_404
 
-from rest_framework import authentication,permissions
+from rest_framework import authentication
 from rest_framework.views import APIView
 from rest_framework.response import Response
+from rest_framework.generics import RetrieveAPIView,UpdateAPIView,DestroyAPIView
 
 from courses.permissions import TrainerOnly
 from courses.models import Course
 
 from modules.serializers import ModuleSerializer
 from modules.models import Module
+from modules.permissions import ModuleTrainerOnly
 
 # Create your views here.
 
@@ -19,7 +21,9 @@ class ModuleCreateView(APIView):
 
     def post(self, request, pk):
 
-        course_object = Course.objects.get(id=pk)
+        course_object = get_object_or_404(Course,id=pk)
+
+        self.check_object_permissions(request,course_object)
 
         form_data = request.data
 
@@ -36,3 +40,10 @@ class ModuleCreateView(APIView):
             return Response(data=serializer_instance.errors)
 
 
+class ModuleRetrieveUpdateDeleteView(RetrieveAPIView,UpdateAPIView,DestroyAPIView):
+
+    authentication_classes = [authentication.TokenAuthentication]
+    permission_classes = [ModuleTrainerOnly]
+
+    serializer_class = ModuleSerializer
+    queryset = Module.objects.all()

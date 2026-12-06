@@ -17,6 +17,8 @@ class User(AbstractUser):
 
 class StudentProfile(models.Model):
 
+    course = models.CharField(max_length=200,null=True)
+
     skills = models.CharField(max_length=200,null=True)
 
     qualification = models.CharField(max_length=200,null=True)

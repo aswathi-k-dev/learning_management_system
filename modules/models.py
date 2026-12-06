@@ -7,7 +7,7 @@ class Module(models.Model):
 
     course = models.ForeignKey(Course,on_delete=models.CASCADE,related_name='modules')
 
-    module_number = models.PositiveIntegerField(default=0)
+    module_number = models.PositiveIntegerField(default = 0)
 
     title = models.CharField(max_length=200)
 
@@ -17,17 +17,21 @@ class Module(models.Model):
     
     updated_at = models.DateTimeField(auto_now=True)
 
-def save(self, *args, **kwargs):
+    def __str__(self):
+        return self.title
 
-    if not self.module_number:
+    def save(self, *args, **kwargs):
 
-        last_module = Module.objects.filter(course=self.course).last()
+        if not self.module_number:
 
-        if last_module:
+            last_module = Module.objects.filter(course=self.course).last()
 
-            self.module_number = last_module.module_number + 1
-        else:
+            if last_module:
 
-            self.module_number = 1
+                self.module_number = last_module.module_number + 1
 
-        return super().save(*args, **kwargs)
+            else:
+
+                self.module_number = 1
+
+            return super().save(*args, **kwargs)

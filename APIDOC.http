@@ -38,7 +38,27 @@ Content-Type: application/json
     "password":"abhinav@123"
 }
 
-# ----- api call for profile completion ------
+# api call for jwt access token 
+###
+POST http://127.0.0.1:8000/accounts/jwt/token/ 
+Content-Type: application/json
+
+{
+    "username":"yadhu",
+    "password":"yadhu@123"
+}
+
+# api call for jwt refresh token 
+###
+POST http://127.0.0.1:8000/accounts/jwt/token/refresh/
+Content-Type: application/json
+
+{
+  "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NjY1NTQ3MCwiaWF0IjoxNzk2NTY5MDcwLCJqdGkiOiI3OGMzNzc0ZTIzZDU0ZTUxOGY3Njc2MTZjZTA4ZDlkMCIsInVzZXJfaWQiOiIyIn0.7KDANIwjqnX_AYys-BzOVqNli0E5ROhFg_64noAusr4"
+}
+
+
+# ----- api call for trainer  profile completion ------
 ###
 PUT http://127.0.0.1:8000/accounts/profile/complete/ 
 Content-Type: application/json
@@ -48,7 +68,24 @@ Authorization: Token 7776e2f6f9a1fea165ec5a49a17c96131fafe7d8
     "qualification":"MSc Computer Science",
     "experience":5,
     "skills":"Python,Django,Machine Learning,SQL"
+
 }
+
+# api call for student profile completion
+###
+PUT http://127.0.0.1:8000/accounts/student/proeyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9file/complete/ 
+Content-Type: application/json
+Authorization: Bearer eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NTY5ODkwLCJpYXQiOjE3OTY1Njk1OTAsImp0aSI6IjcxMWEwNTg4ODcxMjQ5ZGVhZGUzNGE2MmE0ZWE1NmJlIiwidXNlcl9pZCI6IjIifQ.n146KVuPzez0VxCb8yPBRT2MaZHJlBxPJfj_Pq-PLDw
+
+
+{
+    "course":"Python Full Stack Development",
+    "skills":"python,Django",
+    "qualification":"Bsc AIML",
+    "passout_year":"2026"
+
+}
+
 
 #------ course crud ------- 
 
@@ -94,6 +131,168 @@ Authorization: Token 7776e2f6f9a1fea165ec5a49a17c96131fafe7d8
 #---- Module Crud -------
 
 # api call for create modules 
+###
+POST http://127.0.0.1:8000/modules/create/2/ 
+Content-Type: application/json
+Authorization: Token 7776e2f6f9a1fea165ec5a49a17c96131fafe7d8
+
+{
+  "title": "Model Evaluation and Machine Learning Project",
+  "description": "Learn model evaluation techniques and build a machine learning project."
+}
+
+#api call for retrieve modules
+###
+GET http://127.0.0.1:8000/modules/retrieve/5/
+Accept: : application/json
+Authorization: Token 7776e2f6f9a1fea165ec5a49a17c96131fafe7d8
+
+#api call for update
+###
+PUT  http://127.0.0.1:8000/modules/create/2/ 
+Content-Type: application/json
+Authorization: Token 7776e2f6f9a1fea165ec5a49a17c96131fafe7d8
+
+{
+  "title": "Model Evaluation and Machine Learning Project",
+  "description": "Learn model evaluation techniques and build a machine learning project."
+}
+
+# api call for delete 
+###
+DELETE  http://127.0.0.1:8000/modules/retrieve/2/
+Accept: : application/json
+Authorization: Token 7776e2f6f9a1fea165ec5a49a17c96131fafe7d8
+
+#----- Lesson crud ----
+
+# api call for creating lessons 
+###
+POST http://127.0.0.1:8000/lessons/create/5/
+Content-Type: application/json 
+Authorization: Token 7776e2f6f9a1fea165ec5a49a17c96131fafe7d8
+
+{
+    "title": "Introduction to Object Oriented Programming",
+    "description": "Understand classes, objects and the basic concepts of OOP in Python.",
+    "duration": "35 minutes"
+}
+
+#api call for retrieve
+###
+GET http://127.0.0.1:8000/lessons/retrieve/2/
+Accept: application/json
+Authorization: Token 7776e2f6f9a1fea165ec5a49a17c96131fafe7d8
 
 
+#api call for update 
+###
+PUT http://127.0.0.1:8000/lessons/update/2/
+Content-Type: application/json 
+Authorization: Token 7776e2f6f9a1fea165ec5a49a17c96131fafe7d8
+
+{
+  "id": 2,
+  "module": "Python Fundamentals",
+  "lesson_number": 2,
+  "title": "Python Variables and Data Types",
+  "description": "Learn variables, data types, type conversion and type casting in Python.",
+  "duration": "35 minutes",
+  "video_url": null,
+  "created_at": "2026-12-06T14:12:14.515277Z",
+  "updated_at": "2026-12-06T14:12:14.515298Z"
+}
+
+# ---------  ENROLLMENT CRUD ---------------
+
+
+#api call for list enrollments 
+###
+GET http://127.0.0.1:8000/enrollments/all/ 
+Accept: application/json
+Authorization: Bearer eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NTY5ODkwLCJpYXQiOjE3OTY1Njk1OTAsImp0aSI6IjcxMWEwNTg4ODcxMjQ5ZGVhZGUzNGE2MmE0ZWE1NmJlIiwidXNlcl9pZCI6IjIifQ.n146KVuPzez0VxCb8yPBRT2MaZHJlBxPJfj_Pq-PLDw
+
+#api call for enrolling 
+###
+POST  http://127.0.0.1:8000/enrollments/join/1/ 
+Content-Type: application/json
+Authorization: Bearer  eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NTcxODU4LCJpYXQiOjE3OTY1NzE1NTgsImp0aSI6IjAwZDE5MTcxZjIzMjQwNGNiNzU0NzIzZjJhOTZlNzI4IiwidXNlcl9pZCI6IjIifQ.0upvAS7W9MVfcmc-SDW8f5ot4Qh4MkRuraEyHfbllok
+
+{
+    "enrollment_status":"pending",
+    "payment_status" : "paid"
+
+}
+
+# api cal for detail
+###
+GET http://127.0.0.1:8000/enrollments/Detail/1/ 
+Accept: application/json
+Authorization: Bearer  eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NTcxODU4LCJpYXQiOjE3OTY1NzE1NTgsImp0aSI6IjAwZDE5MTcxZjIzMjQwNGNiNzU0NzIzZjJhOTZlNzI4IiwidXNlcl9pZCI6IjIifQ.0upvAS7W9MVfcmc-SDW8f5ot4Qh4MkRuraEyHfbllok
+
+# api call for update 
+###
+PUT http://127.0.0.1:8000/enrollments/Update/1/
+Content-Type: application/json
+Authorization: Bearer  eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NTcxODU4LCJpYXQiOjE3OTY1NzE1NTgsImp0aSI6IjAwZDE5MTcxZjIzMjQwNGNiNzU0NzIzZjJhOTZlNzI4IiwidXNlcl9pZCI6IjIifQ.0upvAS7W9MVfcmc-SDW8f5ot4Qh4MkRuraEyHfbllok
+
+{
+  "id": 1,
+  "student": "yadhu",
+  "course": "Python Full Stack Development",
+  "enrollment_date": "2026-12-06",
+  "enrollment_status": "pending",
+  "payment_status": "paid",
+  "created_at": "2026-12-06T15:39:52.014349Z",
+  "updated_at": "2026-12-06T15:39:52.014394Z"
+}
+
+#-------- review crud --------------
+
+# api call for list reviews 
+###
+GET http://127.0.0.1:8000/reviews/all/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NTczMTE5LCJpYXQiOjE3OTY1NzI4MTksImp0aSI6IjcxOWYzZTM2M2ZmMTRkZTc5NTU5NDQwNTQ2NmE0YTFjIiwidXNlcl9pZCI6IjIifQ.mlAdgpWWfcAlFp57mbdZV4h-Z854nkO7-BFUPdB8riU
+
+
+# api call for creating reviews 
+###
+POST  http://127.0.0.1:8000/reviews/create/1/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NTczMTE5LCJpYXQiOjE3OTY1NzI4MTksImp0aSI6IjcxOWYzZTM2M2ZmMTRkZTc5NTU5NDQwNTQ2NmE0YTFjIiwidXNlcl9pZCI6IjIifQ.mlAdgpWWfcAlFp57mbdZV4h-Z854nkO7-BFUPdB8riU
+
+
+{
+    "feedback":"Helped me to understand python from basics",
+    "rating":9.5
+}
+
+# api call for retrieving 
+###
+GET http://127.0.0.1:8000/reviews/detail/1/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NTczMTE5LCJpYXQiOjE3OTY1NzI4MTksImp0aSI6IjcxOWYzZTM2M2ZmMTRkZTc5NTU5NDQwNTQ2NmE0YTFjIiwidXNlcl9pZCI6IjIifQ.mlAdgpWWfcAlFp57mbdZV4h-Z854nkO7-BFUPdB8riU
+
+# api call for updating 
+###
+PUT   http://127.0.0.1:8000/reviews/create/1/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NTczMTE5LCJpYXQiOjE3OTY1NzI4MTksImp0aSI6IjcxOWYzZTM2M2ZmMTRkZTc5NTU5NDQwNTQ2NmE0YTFjIiwidXNlcl9pZCI6IjIifQ.mlAdgpWWfcAlFp57mbdZV4h-Z854nkO7-BFUPdB8riU
+
+{
+  "id": 1,
+  "course": "Python Full Stack Development",
+  "student": "yadhu",
+  "feedback": "Helped me to understand python from basics",
+  "rating": "9.5",
+  "created_at": "2026-12-06T16:03:02.048016Z",
+  "updated_at": "2026-12-06T16:03:02.048036Z"
+}
+
+# api call for deleting reviews 
+###
+DELETE  http://127.0.0.1:8000/reviews/retrieve/1/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NTczMTE5LCJpYXQiOjE3OTY1NzI4MTksImp0aSI6IjcxOWYzZTM2M2ZmMTRkZTc5NTU5NDQwNTQ2NmE0YTFjIiwidXNlcl9pZCI6IjIifQ.mlAdgpWWfcAlFp57mbdZV4h-Z854nkO7-BFUPdB8riU
 
